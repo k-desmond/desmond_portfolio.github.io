@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f13">
+  <title>Desmond Kumchu, 3D Artist</title>
+  <meta name="description" content="The interactive portfolio of Desmond Kumchu. Explore 3D environments, architectural studies, product configurators and animation.">
+  <link rel="icon" href="./dk.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./images/studio.webp">
+  <script type="module" crossorigin src="./assets/index-BBR8vpGL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/motion-D2bCWDuT.js">
+  <link rel="modulepreload" crossorigin href="./assets/gallery-C7ZEQobG.js">
+  <link rel="modulepreload" crossorigin href="./assets/depth-nkhWOyOb.js">
+  <link rel="stylesheet" crossorigin href="./assets/motion-DcoG1a6l.css">
+  <link rel="stylesheet" crossorigin href="./assets/gallery-vJG6OTTH.css">
+  <link rel="stylesheet" crossorigin href="./assets/depth-DobfsEzw.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CTq9EEmd.css">
+</head>
+<body>
+  <a href="#projects" class="skip">Skip to all projects</a>
+  <header id="topbar">
+    <a class="wordmark" href="#home" aria-label="Desmond Kumchu home"><svg><use href="#mark"/></svg><span>Desmond Kumchu</span></a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#home" aria-current="page">Home</a><a href="#projects">Projects</a><a href="#about">About</a>
+    </nav>
+    <div class="header-right"><a href="#contact" class="talk"><span>Get in touch</span><span>Contact</span> <svg><use href="#out"/></svg></a><button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu-icon"/></svg></button></div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-label="Featured projects" aria-roledescription="carousel" data-project="studio">
+      <div class="sky"></div>
+      <div id="stage">
+        <div id="images"></div>
+        <div id="hero-model"><img alt="A miniature night studio with a lit desk and a glowing floor" src="./images/studio.webp" fetchpriority="high"></div>
+        <span class="orbit-hint" hidden><svg><use href="#orbit"/></svg> Drag to rotate</span>
+      </div>
+      <div class="hero-copy">
+        <div id="caption" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow" id="discipline">Interactive portfolio</div>
+          <h1><button class="headline" data-open="studio">Midnight <br>Studio<span>.</span></button></h1>
+          <p id="description">I’m Desmond, a 3D artist. Explore my work through the objects in this miniature studio.</p>
+        </div>
+        <div class="actions">
+          <button class="pill" id="explore"><span>Enter studio</span> <svg><use href="#out"/></svg></button>
+          <button class="reel" data-open="showreel"><span class="circle"><svg><use href="#play"/></svg></span>Showreel</button>
+        </div>
+      </div>
+      <div class="rail">
+        <div class="transport">
+          <button aria-label="Previous project" class="circle prev"><svg><use href="#arrow"/></svg></button>
+          <button aria-label="Next project" class="circle next"><svg><use href="#arrow"/></svg></button>
+          <div class="meter" aria-hidden="true"><span id="current">01</span><span class="track"></span><span id="total">05</span></div>
+        </div>
+        <div id="thumbs" aria-label="Choose featured project" role="group"></div>
+        <a class="all-link" href="#projects"><svg><use href="#grid"/></svg>All projects</a>
+      </div>
+    </section>
+    <section class="block" id="projects">
+      <div class="eyebrow">Portfolio</div>
+      <div class="section-heading"><h2 class="headline" tabindex="-1">Selected work<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Selected work layout">
+          <button data-layout="orbit" aria-pressed="true"><svg><use href="#orbit"/></svg>Orbit</button>
+          <button data-layout="showcase" aria-pressed="false"><svg><use href="#stack"/></svg>Showcase</button>
+          <button data-layout="mosaic" aria-pressed="false"><svg><use href="#mosaic"/></svg>Mosaic</button>
+        </div>
+        <a href="#projects" class="return-link" hidden><svg><use href="#arrow"/></svg>All collections</a>
+      </div>
+      <div class="work-list" data-layout="orbit"></div>
+    </section>
+    <section class="block bio" id="about" data-depth>
+      <div class="sculpture" aria-hidden="true"><canvas></canvas></div>
+      <div class="profile">
+        <div class="eyebrow">About the artist</div>
+        <h2 class="headline">Desmond Kumchu<span>.</span></h2>
+        <p>I’m a 3D generalist. I model <a href="#work-architecture">spaces</a>, rig <a href="#work-animation">characters</a> and write the code that lets you <a href="#work-interactive">interact with my work</a>.</p>
+        <a class="more" href="./about.html">More about me <span class="circle"><svg><use href="#out"/></svg></span></a>
+      </div>
+    </section>
+    <footer id="contact" data-depth>
+      <div class="sculpture" aria-hidden="true"><canvas></canvas><img src="./images/products/phone-cutout.webp" loading="lazy" alt=""></div>
+      <div class="contact-copy">
+      <div class="eyebrow">Get in touch</div>
+      <h2 class="headline">Let’s work together<span>.</span></h2>
+      <div class="email"><a href="mailto:desmondkumchu@gmail.com">desmondkumchu@gmail.com</a><button class="circle" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button><small role="status"></small></div>
+      </div>
+      <div class="bottom"><span>© <span id="year">2026</span> Desmond Kumchu</span><a href="#home">Back to top <svg><use href="#arrow"/></svg></a></div>
+    </footer>
+  </main>
+</body>
+</html>
