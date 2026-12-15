@@ -2,11 +2,28 @@
 (() => {
   'use strict'
   const jeep = document.body.dataset.model === 'jeep'
+  const fr = new URLSearchParams(location.search).get('lang') === 'fr'
+  const labels = {
+    Paint:'Peinture',Doors:'Portières','Blue paint':'Peinture bleue','Black paint':'Peinture noire','Red paint':'Peinture rouge',
+    'Orange paint':'Peinture orange','Left door':'Portière gauche','Right door':'Portière droite','Drill head':'Tête de perceuse',
+    'Black chuck':'Mandrin noir','Steel chuck':'Mandrin en acier','Engine with sound':'Moteur avec son','Motor with sound':'Moteur avec son',
+    'Reset view':'Réinitialiser la vue','Drag to orbit · Pinch to zoom':'Glissez pour pivoter · Pincez pour zoomer',
+    'Drag to orbit · Scroll to zoom':'Glissez pour pivoter · Molette pour zoomer'
+  }
+  const local = name => fr ? labels[name] || name : name
   const scene = jeep ? './Jeep_webapp.glb' : './Drill_app.glb'
   const loading = document.getElementById('loading')
   const progress = loading.querySelector('progress')
   const retry = loading.querySelector('button')
   const stage = document.getElementById('stage')
+  if(fr){
+    document.documentElement.lang='fr'
+    document.title=jeep?'Configurateur Jeep':'Configurateur de perceuse'
+    stage.setAttribute('aria-label',jeep?'Jeep interactive':'Perceuse interactive')
+    retry.textContent='Réessayer'
+    progress.setAttribute('aria-label','Chargement')
+    loading.querySelector('p').textContent='Chargement du modèle 3D'
+  }
   const dock = document.createElement('div')
   dock.id = 'dock'
   dock.hidden = true
@@ -31,7 +48,7 @@
     loading.hidden = false
     progress.hidden = true
     retry.hidden = false
-    loading.querySelector('p').textContent = 'This model couldn’t open. Check your connection and WebGL support.'
+    loading.querySelector('p').textContent = fr?'Impossible d’ouvrir le modèle. Vérifiez votre connexion et la prise en charge de WebGL.':'This model couldn’t open. Check your connection and WebGL support.'
   }
 
   function report(value) {
@@ -55,20 +72,20 @@
     const toolbar = document.createElement('div')
     toolbar.className = 'controls'
     toolbar.setAttribute('role', 'group')
-    toolbar.setAttribute('aria-label', 'Model controls')
+    toolbar.setAttribute('aria-label', fr?'Commandes du modèle':'Model controls')
     const hint = document.createElement('div')
     hint.id = 'hint'
     const instructions = matchMedia('(pointer: coarse)').matches
       ? 'Drag to orbit · Pinch to zoom'
       : 'Drag to orbit · Scroll to zoom'
-    hint.textContent = instructions
+    hint.textContent = local(instructions)
     dock.append(hint, toolbar)
 
     const group = label => {
       const element = document.createElement('div')
       element.className = 'group'
       element.setAttribute('role', 'group')
-      element.setAttribute('aria-label', label)
+      element.setAttribute('aria-label', local(label))
       toolbar.append(element)
       return element
     }
@@ -77,7 +94,7 @@
       const control = document.createElement('button')
       control.type = 'button'
       control.id = 'button' + id
-      control.setAttribute('aria-label', label)
+      control.setAttribute('aria-label', local(label))
       if (active !== undefined) control.setAttribute('aria-pressed', String(active))
       if (design.startsWith('#')) {
         control.className = 'paint'
@@ -94,8 +111,8 @@
           }
         }, true)
       }
-      const show = () => { hint.textContent = label }
-      const hide = () => { hint.textContent = instructions }
+      const show = () => { hint.textContent = local(label) }
+      const hide = () => { hint.textContent = local(instructions) }
       control.addEventListener('focus', show)
       control.addEventListener('blur', hide)
       control.addEventListener('pointerenter', show)
@@ -155,7 +172,7 @@
 
     const canvas = app.renderer.domElement
     canvas.tabIndex = 0
-    canvas.setAttribute('aria-label', '3D model. Use arrow keys to orbit, plus and minus to zoom, and Home to reset.')
+    canvas.setAttribute('aria-label', fr?'Modèle 3D. Utilisez les flèches pour pivoter, + et − pour zoomer et la touche Début pour réinitialiser.':'3D model. Use arrow keys to orbit, plus and minus to zoom, and Home to reset.')
     canvas.addEventListener('keydown', event => {
       const target = controls.targetObj.position
       const offset = camera.position.clone().sub(target)

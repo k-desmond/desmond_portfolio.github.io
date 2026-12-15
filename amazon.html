@@ -7,12 +7,14 @@
   <title>Amazon Product Models · Desmond Kumchu</title>
   <meta name="description" content="Watch Desmond Kumchu’s Amazon product visualization reel and explore seven interactive 3D models of appliances, furniture and exercise equipment.">
   <link rel="icon" href="./dk.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/amazon-C2v1963c.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/motion-D2bCWDuT.js">
-  <link rel="modulepreload" crossorigin href="./assets/gallery-C7ZEQobG.js">
-  <link rel="stylesheet" crossorigin href="./assets/motion-DcoG1a6l.css">
-  <link rel="stylesheet" crossorigin href="./assets/gallery-vJG6OTTH.css">
-  <link rel="stylesheet" crossorigin href="./assets/amazon-7Gqam5FO.css">
+  <script type="module" crossorigin src="./assets/amazon-Bfjd8vqZ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/page-CujO9A76.js">
+  <link rel="modulepreload" crossorigin href="./assets/viewer-CeybXcY4.js">
+  <link rel="modulepreload" crossorigin href="./assets/gallery-BBtxvPKW.js">
+  <link rel="stylesheet" crossorigin href="./assets/page-Bs0YyeWm.css">
+  <link rel="stylesheet" crossorigin href="./assets/viewer-BKDHqTS4.css">
+  <link rel="stylesheet" crossorigin href="./assets/gallery-BWX_Q04o.css">
+  <link rel="stylesheet" crossorigin href="./assets/amazon-DowG5FH0.css">
 </head>
 <body class="amazon-page">
   <a href="#models" class="skip">Skip to the models</a>
@@ -20,11 +22,11 @@
     <a class="wordmark" href="./" aria-label="Desmond Kumchu home"><svg><use href="#mark"/></svg><span>Desmond Kumchu</span></a>
     <a href="./#projects" class="return-link"><svg><use href="#arrow"/></svg>All projects</a>
   </header>
-  <main>
+  <main id="topbar-start">
     <section id="reel" class="film-hero" aria-label="Amazon product reel">
       <div class="film-copy">
         <div class="eyebrow">360° product visualization</div>
-        <h1 class="headline">Amazon <br>Product <br>Models<span>.</span></h1>
+        <h1 class="headline" data-fr="Modèles &lt;br&gt;3D &lt;br&gt;Amazon&lt;span&gt;.&lt;/span&gt;">Amazon <br>Product <br>Models<span>.</span></h1>
         <a href="#models" class="film-link"><span class="circle"><svg><use href="#arrow"/></svg></span>Explore the models</a>
       </div>
       <div class="player">
@@ -47,9 +49,25 @@
       </div>
       <div class="projects"></div>
     </section>
-    <footer>
-      <div class="bottom"><a class="return-link" href="./#projects"><svg><use href="#arrow"/></svg>All projects</a><a href="#reel">Back to top <svg><use href="#arrow"/></svg></a></div>
+        <section class="block bio" id="about" data-depth>
+      <div class="sculpture" aria-hidden="true"><canvas></canvas></div>
+      <div class="profile">
+        <div class="eyebrow">About the artist</div>
+        <h2 class="headline">Desmond Kumchu<span>.</span></h2>
+        <p data-fr="Je suis généraliste 3D. Je modélise des <a href=&quot;./architecture.html&quot;>espaces</a>, je crée les squelettes de <a href=&quot;./animation.html&quot;>personnages</a> et je programme les <a href=&quot;./interactive.html&quot;>interactions</a> qui donnent vie à mes projets.">I’m a 3D generalist. I model <a href="./architecture.html">spaces</a>, rig <a href="./animation.html">characters</a> and write the code that lets you <a href="./interactive.html">interact with my work</a>.</p>
+        <a class="more" href="./about.html">More about me <span class="circle"><svg><use href="#out"/></svg></span></a>
+      </div>
+    </section>
+    <footer id="contact" data-depth>
+      <div class="sculpture" aria-hidden="true"><canvas></canvas><img src="./images/products/phone-cutout.webp" loading="lazy" alt=""></div>
+      <div class="contact-copy">
+      <div class="eyebrow">Get in touch</div>
+      <h2 class="headline">Let’s work together<span>.</span></h2>
+      <div class="email"><a href="mailto:desmondkumchu@gmail.com">desmondkumchu@gmail.com</a><button class="circle" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button><small role="status"></small></div>
+      </div>
+      <div class="bottom"><span>© <span id="year">2026</span> Desmond Kumchu</span><a href="#topbar-start">Back to top <svg><use href="#arrow"/></svg></a></div>
     </footer>
+
   </main>
 </body>
 </html>

@@ -8,14 +8,12 @@
   <meta name="description" content="The interactive portfolio of Desmond Kumchu. Explore 3D environments, architectural studies, product configurators and animation.">
   <link rel="icon" href="./dk.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./images/studio.webp">
-  <script type="module" crossorigin src="./assets/index-BBR8vpGL.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/motion-D2bCWDuT.js">
-  <link rel="modulepreload" crossorigin href="./assets/gallery-C7ZEQobG.js">
-  <link rel="modulepreload" crossorigin href="./assets/depth-nkhWOyOb.js">
-  <link rel="stylesheet" crossorigin href="./assets/motion-DcoG1a6l.css">
-  <link rel="stylesheet" crossorigin href="./assets/gallery-vJG6OTTH.css">
-  <link rel="stylesheet" crossorigin href="./assets/depth-DobfsEzw.css">
-  <link rel="stylesheet" crossorigin href="./assets/index-CTq9EEmd.css">
+  <script type="module" crossorigin src="./assets/index-C_Iuos3b.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/page-CujO9A76.js">
+  <link rel="modulepreload" crossorigin href="./assets/viewer-CeybXcY4.js">
+  <link rel="stylesheet" crossorigin href="./assets/page-Bs0YyeWm.css">
+  <link rel="stylesheet" crossorigin href="./assets/viewer-BKDHqTS4.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CMNdpJ_E.css">
 </head>
 <body>
   <a href="#projects" class="skip">Skip to all projects</a>
@@ -26,7 +24,7 @@
     </nav>
     <div class="header-right"><a href="#contact" class="talk"><span>Get in touch</span><span>Contact</span> <svg><use href="#out"/></svg></a><button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu-icon"/></svg></button></div>
   </header>
-  <main>
+  <main id="topbar-start">
     <section id="home" class="hero" aria-label="Featured projects" aria-roledescription="carousel" data-project="studio">
       <div class="sky"></div>
       <div id="stage">
@@ -52,27 +50,21 @@
           <div class="meter" aria-hidden="true"><span id="current">01</span><span class="track"></span><span id="total">05</span></div>
         </div>
         <div id="thumbs" aria-label="Choose featured project" role="group"></div>
-        <a class="all-link" href="#projects"><svg><use href="#grid"/></svg>All projects</a>
+        <a class="all-link" href="#projects"><svg><use href="#orbit"/></svg>All projects</a>
       </div>
     </section>
     <section class="block" id="projects">
       <div class="eyebrow">Portfolio</div>
       <div class="section-heading"><h2 class="headline" tabindex="-1">Selected work<span>.</span></h2>
-        <div class="filters" role="group" aria-label="Selected work layout">
-          <button data-layout="orbit" aria-pressed="true"><svg><use href="#orbit"/></svg>Orbit</button>
-          <button data-layout="showcase" aria-pressed="false"><svg><use href="#stack"/></svg>Showcase</button>
-          <button data-layout="mosaic" aria-pressed="false"><svg><use href="#mosaic"/></svg>Mosaic</button>
-        </div>
-        <a href="#projects" class="return-link" hidden><svg><use href="#arrow"/></svg>All collections</a>
       </div>
       <div class="work-list" data-layout="orbit"></div>
     </section>
-    <section class="block bio" id="about" data-depth>
+        <section class="block bio" id="about" data-depth>
       <div class="sculpture" aria-hidden="true"><canvas></canvas></div>
       <div class="profile">
         <div class="eyebrow">About the artist</div>
         <h2 class="headline">Desmond Kumchu<span>.</span></h2>
-        <p>I’m a 3D generalist. I model <a href="#work-architecture">spaces</a>, rig <a href="#work-animation">characters</a> and write the code that lets you <a href="#work-interactive">interact with my work</a>.</p>
+        <p data-fr="Je suis généraliste 3D. Je modélise des <a href=&quot;./architecture.html&quot;>espaces</a>, je crée les squelettes de <a href=&quot;./animation.html&quot;>personnages</a> et je programme les <a href=&quot;./interactive.html&quot;>interactions</a> qui donnent vie à mes projets.">I’m a 3D generalist. I model <a href="./architecture.html">spaces</a>, rig <a href="./animation.html">characters</a> and write the code that lets you <a href="./interactive.html">interact with my work</a>.</p>
         <a class="more" href="./about.html">More about me <span class="circle"><svg><use href="#out"/></svg></span></a>
       </div>
     </section>
@@ -83,8 +75,9 @@
       <h2 class="headline">Let’s work together<span>.</span></h2>
       <div class="email"><a href="mailto:desmondkumchu@gmail.com">desmondkumchu@gmail.com</a><button class="circle" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button><small role="status"></small></div>
       </div>
-      <div class="bottom"><span>© <span id="year">2026</span> Desmond Kumchu</span><a href="#home">Back to top <svg><use href="#arrow"/></svg></a></div>
+      <div class="bottom"><span>© <span id="year">2026</span> Desmond Kumchu</span><a href="#topbar-start">Back to top <svg><use href="#arrow"/></svg></a></div>
     </footer>
+
   </main>
 </body>
 </html>

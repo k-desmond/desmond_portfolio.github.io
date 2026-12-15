@@ -15,8 +15,16 @@ button{color:white;border:1px solid #666;background:#24242a;border-radius:40px;p
 <script src="./Build/interior_project.loader.js"></script>
 <script>
 const statusText=document.querySelector('span'), progress=document.querySelector('progress')
+const fr=new URLSearchParams(location.search).get('lang')==='fr'
+if(fr){
+  document.documentElement.lang='fr'
+  document.title='Visite intérieure · Desmond Kumchu'
+  document.querySelector('canvas').setAttribute('aria-label','Visite intérieure sous Unity')
+  statusText.textContent='Chargement de l’intérieur · 63 Mo'
+  document.querySelector('button').textContent='Réessayer'
+}
 function fail(){
-  statusText.textContent='This Unity scene could not start. Try a desktop browser with WebGL enabled.'
+  statusText.textContent=fr?'Impossible de démarrer cette scène Unity. Essayez un navigateur de bureau avec WebGL activé.':'This Unity scene could not start. Try a desktop browser with WebGL enabled.'
   progress.hidden=true
   document.querySelector('button').hidden=false
 }

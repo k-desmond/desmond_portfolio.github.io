@@ -1,0 +1,7 @@
+import{g as v}from"./viewer-CeybXcY4.js";import{b as f}from"./page-CujO9A76.js";function g(e,s){const a=e.gallery||e.film||e.id==="unity";return`<button data-open="${e.id}" class="card ${a?"film-frame":"object"}" style="--phase:${-s*1.7}s">
+    <span class="drift"><span class="preview">
+      <img loading="lazy" src="${v(e)}" alt="" draggable="false">
+      ${e.film?'<span class="tag">'+f("play")+e.duration+"</span>":""}
+    </span></span>
+    <span class="project-meta"><span><strong>${e.title}</strong><small>${e.type}</small></span>${f("out")}</span>
+  </button>`}function b(e,s){e.innerHTML=s.map(g).join("");const a=[...e.children],d=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");let r=0,o;function h(){r=0;const n=a.map(t=>t.getBoundingClientRect());a.forEach((t,y)=>{const i=n[y],m=o.clientX-i.left-i.width/2,p=o.clientY-i.top-i.height*.43,u=Math.max(0,1-Math.hypot(m,p)/(i.width*.9));t.style.setProperty("--near",u),t.style.setProperty("--pan",Math.tanh(m/innerWidth*2)),t.style.setProperty("--lift",Math.tanh(p/innerHeight*2))})}function c(n){!d.matches||n.pointerType==="touch"||(o=n,r||(r=requestAnimationFrame(h)))}function l(){cancelAnimationFrame(r),r=0;for(const n of a)for(const t of["--near","--pan","--lift"])n.style.removeProperty(t)}return e.addEventListener("pointermove",c),e.addEventListener("pointerleave",l),()=>{l(),e.removeEventListener("pointermove",c),e.removeEventListener("pointerleave",l)}}export{b as m};
